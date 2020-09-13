@@ -12,4 +12,4 @@
     * [etc/pam.d/sshd](https://github.com/jwajer/sys-440/blob/master/sshd)
     * [etc/ssh/sshd_config](https://github.com/jwajer/sys-440/blob/master/sshd_config)
 * Testing
-    * [[SEC 440 Project 1 Test Plan]]
+    * [[Project 1 Test Plan]]
