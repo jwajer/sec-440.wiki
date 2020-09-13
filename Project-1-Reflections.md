@@ -1,6 +1,7 @@
 # Weeks 1 & 2 - Project 1
 ## 8/31/20
 The first day back to classes was mainly focused on getting back up to speed and re-familiarizing myself with vyos.
+* [[https://github.com/jwajer/sec-440/wiki/Project-1-Redundancy-Notes]]
 * Got vyos1 up and running with port forwarding and NAT source and destination rules
 * Many commands are different in the new version of vyos, which took a little bit of time to get adjusted to
 * Repeated the same process with vyos2
@@ -23,7 +24,7 @@ SSH was being troublesome, so a few hours of my day on Saturday was dedicated to
 * Re-did Google Authenticator setup for SSH
 
 ## 9/13/20
-The final day was spent setting up the test plan and preparing the project for submission.
+The final day was spent setting up the [[SEC 440 Project 1 Test Plan]] and preparing the project for submission.
 * Create Github repo for SEC 440
 * Created testing plan and test video
 * Wrote project reflections
