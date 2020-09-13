@@ -24,7 +24,7 @@ SSH was being troublesome, so a few hours of my day on Saturday was dedicated to
 * Re-did Google Authenticator setup for SSH
 
 ## 9/13/20
-The final day was spent setting up the [[SEC 440 Project 1 Test Plan]] and preparing the project for submission.
+The final day was spent setting up the [[Project 1 Test Plan]] and preparing the project for submission.
 * Create Github repo for SEC 440
 * Created testing plan and test video
 * Wrote project reflections
