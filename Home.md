@@ -1,3 +1,3 @@
-# **SYS 440 Fall 2020 Wiki Homepage**
+# **SEC 440 Fall 2020 Wiki Homepage**
 * [[Weekly Reflections]]
 * [[Projects]]
