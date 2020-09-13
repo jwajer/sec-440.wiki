@@ -9,7 +9,7 @@
     * add 80/tcp permanently
     * add 22/tcp permanently
 * Mods for SSH 2FA through Google Authenticator
-    * [[etc/pam.d/sshd]]
+    * [[etc/pam.d/sshd]](https://github.com/jwajer/sys-440/blob/master/sshd_config)
     * [[etc/ssh/sshd_config]]
 * Testing
     * [[SEC 440 Project 1 Test Plan]]
