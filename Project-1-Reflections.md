@@ -9,7 +9,7 @@ The first day back to classes was mainly focused on getting back up to speed and
 * Configured xubuntu-wan and xubuntu-lan networking
 * Configured networking for web01, as well as setup and configured HTTPD for web01
 * Configured ha and vrrp for LAN and WAN, which wasn't as difficult as I expected
-    * run show vrrp is useful to determine which device is primary
+    * **run show vrrp** is useful to determine which device is primary
 * VRRP address for LAN was set to 10.0.5.1 and 10.0.17.77 for WAN
 
 ## 9/11/20
