@@ -10,3 +10,10 @@
 * IP is 10.0.5.101
 * Gateway is 10.0.5.1 and DNS is 10.0.5.1, 10.0.5.2, and 10.0.5.3
 * Installed apache and created HTML content identifying the server as web02-jackson
+
+# ha1 and ha2
+* IP is 10.0.6.11 and 10.0.6.12 respectively
+* Gateway is 10.0.6.1 and DNS is 10.0.6.1, 10.0.6.2, and 10.0.6.3
+* VRRP shared between ha1 and ha2 with address of 10.0.6.10
+* Ha1 is the master for haproxy/keepalived with a priority of 200
+* Ha2 is the backup with a priority of 100
