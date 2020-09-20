@@ -17,3 +17,4 @@
 * VRRP shared between ha1 and ha2 with address of 10.0.6.10
 * Ha1 is the master for haproxy/keepalived with a priority of 200
 * Ha2 is the backup with a priority of 100
+* At the end of /etc/sysctl.conf, insert "net.ipv4.ip_nonlocal_bind=1".  This allows a load balancer to bind to a non-local IP for failover, which is needed as we have two separate boxes
