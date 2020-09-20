@@ -23,7 +23,9 @@
 | Test |                Description              |         Command          |
 | ---- | --------------------------------------- | ------------------------ |
 | 1    | curl web servers on vrrp from xubuntu-wan, roundrobin should be in effect | curl http://10.0.17.77 |
-| 2    | Bring down the active router and web server (should be vyos1 and web01 respectively | Bring them down |
-| 3    | Repeat the curl request, only web01 should report hostname | curl http://10.0.17.77 |
-| 4    | Bring down the primary proxy server (should be ha1) | Bring it down |
-| 5    | Repeat the curl request | curl http://10.0.17.77 |
+| 2    | Bring down the active router (should be vyos1) | Bring it down |
+| 3    | Repeat the curl request | curl http://10.0.17.77 |
+| 4    | Bring down the active web server (should be web01) | Bring it down |
+| 5    | Repeat the curl request, only web01 should report hostname | curl http://10.0.17.77 |
+| 6    | Bring down the primary proxy server (should be ha1) | Bring it down |
+| 7    | Repeat the curl request | curl http://10.0.17.77 |
