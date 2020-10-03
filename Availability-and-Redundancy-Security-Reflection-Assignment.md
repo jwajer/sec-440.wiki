@@ -6,6 +6,6 @@ Problem 2: VyOS firewall zones aren't currently implemented, meaning that most t
 
 Solution 2: Implement firewall zones and rules on the VyOS routers, making sure only permitted traffic is allowed by firewall rules.
 
-Problem 3:
+Problem 3: Web server content (i.e. WordPress) is accessed using HTTP instead of HTTPS, meaning that traffic isn't secure.
 
-Solution 3:
+Solution 3: Research and implement the best method to enforce HTTPS with a certificate for web server content, as well as disallow or re-route HTTP content to HTTPS.
