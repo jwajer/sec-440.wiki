@@ -41,3 +41,8 @@ First, connect to MySQL by running the command _sudo mysql -u root -p_.  This is
 * GRANT ALL PRIVILEGES ON wordpress.* to 'wpuser'@'localhost';
 * CREATE USER 'remotewpuser'@'web_server_ip_here' IDENTIFED BY 'password';
 * FLUSH PRIVILEGES;
+
+You should make sure that you are able to login to the new MySQL user accounts that you just created.  The format to login to the local account is _sudo mysql -u wpuser -p_, and then enter in the password assigned to the account.  For the web server, it will be necessary to install MySQL on the web servers through the command _sudo yum install mysql_.  Once MySQL is installed, the format to login to a remote user is _sudo mysql -u remotewpuser -h db_server_ip -p_.
+
+# Installing WordPress on Web Server
+Now we get onto the main part of this documentation, installing WordPress on the web servers.  Navigate to the home directory by doing _cd ~_ and then downloading the latest release of WordPress by running _curl -O https://wordpress.org/latest.tar.gz_.
