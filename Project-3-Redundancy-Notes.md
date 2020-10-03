@@ -61,7 +61,7 @@ After your WordPress works on one server, I began the replication process across
 
 After necessary edits have been made, restart MySQL and login as MySQL root through _sudo mysql -u root -p_.  Once logged in, you'll need to a couple of things in MySQL to ensure replication works.  Those steps are listed below:
 * CREATE USER 'replica'@'10.0.5.152' IDENTIFIED BY 'password'; (10.0.5.152 is the IP for u2-jackson)
-* GRANT REPLICATION SLAVE ON *.* TO 'replica'@'10.0.5.152';
+* GRANT REPLICATION SLAVE ON * . * TO 'replica'@'10.0.5.152'; (**NOTE:** There should not be a space between the * and the . after SLAVE ON, that was needed for formatting on Github)
 * SHOW MASTER STATUS;
 
 Write down the value that's listed in the File and Position columns after running the show master status query, you'll need them soon.  Exit the MySQL window and run a MySQL Dump, which can be done by running the command _sudo mysqldump -u root -p --opt wordpress > wordpress.sql_.  Next, copy over the dumped SQL database to your second web server using scp, I copied the file over to the home directory for my jackson user.
