@@ -53,7 +53,7 @@ After account information has been added to wp-config.php, copy the files and di
 
 **NOTE:** I wasn't able to view the wp-admin page without disabling selinux on the web server, which can be done by running _sudo setenforce 0_.
 
-# Setup Replication for MySQL Servers
+# Configure Multi-Master Replication for MySQL Servers
 After your WordPress works on one server, I began the replication process across multiple servers.  The first step is to make a couple of edits in the configuration file for MySQL on the primary database server.
 * Edit the mysqld.cnf file in the /ect/mysql/mysql.conf.d directory
 * Once in that file, go to the lines starting with server-id and log_bin and uncomment them
