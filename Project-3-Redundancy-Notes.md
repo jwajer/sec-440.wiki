@@ -29,3 +29,15 @@ Just to make sure everything is all set with installing php, run the command _ph
 Once PHP is installed, navigate to the /etc/php-fpm.d directory and edit the **www.conf** file with the editor of your choosing, I use nano.  Once inside the document, you will be looking for the directive called **listen**, which needs to be changed to /var/run/php-fpm/php-fpm.sock;  This changes php-fpm to listen on a local socket file to improve performance.
 
 After saving and exiting www.conf, enable and start php-fpm by running the command _sudo systemctl start php-fpm_
+
+# Configure MySQL on Database Servers
+After doing initial configurations of both the web servers as well as the database servers, it's time to get to work in configuring MySQL, the backbone of what will become a multi-server spanning WordPress operation.  First things first, navigate to the /etc/mysql/mysql.conf.d directory and open the **mysqld.cnf** file with the editor of your choice.
+
+Once inside the file, navigate to he section header labeled **[mysqld]**.  Once you've found that, find the parameter called **bind-address**, which should have the default value of 127.0.0.1.  Remove that default value and replace it with the IP address of your database server.  To make sure that change worked, run the command _sudo netstat -plunt | grep mysqld_ to make sure that it's listening on the external interface.  You may have to install netstat with _sudo apt-get install net-tools_.
+
+# Setting up WordPress Database and Remote Credentials
+First, connect to MySQL by running the command _sudo mysql -u root -p_.  This is needed instead of just running _sudo mysql_ because of requiring password authentication during the secure setup.  Once inside MySQL, you should see mysql> in that format to the left of your cursor.  Once you see that type the query **CREATE DATABASE wordpress;**.  The database has been created, and now you need to create users for both the local server and the web server.  The steps on how to do that are listed below: 
+* CREATE USER 'wpuser'@'localhost' IDENTIFIED BY 'password';
+* GRANT ALL PRIVILEGES ON wordpress.* to 'wpuser'@'localhost';
+* CREATE USER 'remotewpuser'@'web_server_ip_here' IDENTIFED BY 'password';
+* FLUSH PRIVILEGES;
