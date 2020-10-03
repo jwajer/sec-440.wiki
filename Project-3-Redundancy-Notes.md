@@ -77,4 +77,8 @@ After the SQL database has been copied over, login as root to MySQL on the slave
 
 After carefully inputting the above information, run _start slave;_ and check the slave status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
 
-In order to do replication on a third database server, the above process will need to be repeated, just replacing IP information to be correct for the third database server, which for me was 10.0.5.153.
+In order to do replication on a third database server, the above process will need to be repeated, just replacing IP information to be correct for the third database server, which for me was 10.0.5.153.  To ensure that replication is working as expected, create a blog post on your WordPress site and then save it, then run the following queries on your database servers:
+* _use wordpress;_
+* _SELECT * FROM wp_posts;_
+
+That query will show quite a lot of content, but if you scroll up enough in an SSH window, you will see the content that you just made on your WordPress site.
