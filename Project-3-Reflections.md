@@ -1,0 +1,29 @@
+# Weeks 4 & 5 - Project 3
+
+## Day 1
+The first day was spent doing networking for the u1, u2, and u3-jackson boxes
+* [[Project 3 Redundancy Notes]]
+* Assigned u1, u2, and u3-jackson IP addresses of 10.0.5.151, .152, and .153 respectively
+* Created user called jackson on each of the new machines
+
+## Day 2
+Day 2 was spent installing pre-requisites for WordPress on the web servers and the new database servers
+* Installed and configured nginx (which was later removed), PHP, and MySQL client on web servers
+* Installed MySQL on database servers
+
+## Day 3
+Day 3 was spent configuring MySQL on the database servers, as well as being frustrated with nginx.  I was using documentation that used the LEMP stack, and Apache was already installed on the web servers from previous labs.  I eventually uninstalled nginx and just used Apache, which significantly decreases the amount of headaches I was experiencing with the setup process.
+* Created MySQL databases on u1, u2, and u3 to use for WordPress
+* Created WordPress instance on web01-jackson and logged into it
+* I wasn't able to access the wp-admin page at first, but then I setenforce 0 for SELinux, and I was able to access WordPress
+* Began documentation on Github
+
+## Day 4
+Day 4 was spent researching and implementing replication for the MySQL databases.  At first, I implemented a Master - Slave - Slave replication scheme, which was then changed to a Multi-Master replication scheme.
+* Researched and implemented Master - Slave - Slave replication between u1, u2, and u3-jackson, with u1 being the master
+* After further research, implemented Multi-Master replication, the scheme for which is detailed below
+  * u1-jackson is the master of u2-jackson, and is subservient to u3-jackson
+  * u2-jackson is the master of u3-jackson, and is subservient to u1-jackson
+  * u3-jackson is the master of u1-jackson, and is subservient to u2-jackson
+* Continued with documentation on Github
+* Began writing reflections on Github
