@@ -57,10 +57,22 @@ After account information has been added to wp-config.php, copy the files and di
 After your WordPress works on one server, I began the replication process across multiple servers.  The first step is to make a couple of edits in the configuration file for MySQL on the primary database server.
 * Edit the mysqld.cnf file in the /ect/mysql/mysql.conf.d directory
 * Once in that file, go to the lines starting with server-id and log_bin and uncomment them
+* Find the line that starts with binlog_do_do and replace the default value with wordpress
 
 After necessary edits have been made, restart MySQL and login as MySQL root through _sudo mysql -u root -p_.  Once logged in, you'll need to a couple of things in MySQL to ensure replication works.  Those steps are listed below:
 * CREATE USER 'replica'@'10.0.5.152' IDENTIFIED BY 'password'; (10.0.5.152 is the IP for u2-jackson)
 * GRANT REPLICATION SLAVE ON *.* TO 'replica'@'10.0.5.152';
 * SHOW MASTER STATUS;
 
-Write down the value that's listed in the File and Position columns after running the show master status query, you'll need them soon.  Exit the MySQL window and run a MySQL Dump, which can be done by running the command _sudo mysqldump -u root -p --databases wordpress --master-data > wordpress.sql_
+Write down the value that's listed in the File and Position columns after running the show master status query, you'll need them soon.  Exit the MySQL window and run a MySQL Dump, which can be done by running the command _sudo mysqldump -u root -p --opt wordpress > wordpress.sql_.  Next, copy over the dumped SQL database to your second web server using scp, I copied the file over to the home directory for my jackson user.
+
+After the SQL database has been copied over, login as root to MySQL on the slave server and create a database called wordpress.  After creating the new database, log back into MySQL, but we'll do it in a slightly different way this time.  This time, log in using the syntax _sudo mysql -u root -p wordpress < /path/to/wordpress.sql.  Then, open the mysqld.cnf file and find the lines titled **server-id** and **log_bin**.  Uncomment both the lines, but change the server-id value to 2,.  Next, navigate to the binlog_do_db line and replace the default value with wordpress, exit and save the file, then restart the service.  Once that's done, login to MySQL as root and run the query _stop slave;_.  Then, you'll need to configure the information for the master database, which has to be typed in very carefully, as instead of putting semicolons at the end of each line, you put a comma, with the exception of the last line, where you use a semicolon.  Copy the format below, but replace the variable values with your own.
+
+CHANGE MASTER TO
+MASTER_HOST='10.0.5.151',
+MASTER_USER='replica',
+MASTER_PASSWORD='password',
+, MASTER_LOG_FILE='mysql-bin.xxxxxx'.
+MASTER_LOG_POS=XXX;
+
+After carefully inputting the above information, run _start slave;_ and check the slave status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
