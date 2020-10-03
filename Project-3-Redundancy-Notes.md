@@ -68,11 +68,11 @@ Write down the value that's listed in the File and Position columns after runnin
 
 After the SQL database has been copied over, login as root to MySQL on the slave server and create a database called wordpress.  After creating the new database, log back into MySQL, but we'll do it in a slightly different way this time.  This time, log in using the syntax _sudo mysql -u root -p wordpress < /path/to/wordpress.sql.  Then, open the mysqld.cnf file and find the lines titled **server-id** and **log_bin**.  Uncomment both the lines, but change the server-id value to 2.  Next, navigate to the binlog_do_db line and replace the default value with wordpress, exit and save the file, then restart the service.  Once that's done, login to MySQL as root and run the query _stop slave;_.  Then, you'll need to configure the information for the master database, which has to be typed in very carefully, as instead of putting semicolons at the end of each line, you put a comma, with the exception of the last line, where you use a semicolon.  Copy the format below, but replace the variable values with your own.
 
-CHANGE MASTER TO
-MASTER_HOST='10.0.5.151',
-MASTER_USER='replica',
-MASTER_PASSWORD='password',
-, MASTER_LOG_FILE='mysql-bin.xxxxxx'.
-MASTER_LOG_POS=XXX;
+* CHANGE MASTER TO
+* MASTER_HOST='10.0.5.151',
+* MASTER_USER='replica',
+* MASTER_PASSWORD='password',
+* , MASTER_LOG_FILE='mysql-bin.xxxxxx'.
+* MASTER_LOG_POS=XXX;
 
 After carefully inputting the above information, run _start slave;_ and check the slave status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
