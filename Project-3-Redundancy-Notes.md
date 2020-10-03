@@ -50,3 +50,17 @@ Now we get onto the main part of this documentation, installing WordPress on the
 Once this has been done, you will need to open the wp-config.php file and make some changes to it in order to associate your WordPress instance with the remote database that was setup earlier.  You should see four lines one after another in the format define('DB_NAME', 'wordpress');.  Replace the values in the second half of the parentheses with the accurate values for your environment.  The four values that you will be filling in are DB_NAME, DB_USER, DB_PASSWORD, and DB_HOST.
 
 After account information has been added to wp-config.php, copy the files and directories in ~/wordpress to the document root of Apache, which is at /var/www/html.  Perform this operation by running the command _sudo cp -a ~/wordpress/* /var/www/html_.  Once moved over, change the file ownership so that it belongs to the user apache, which can be done by running _sudo chown -R apache:apache /var/www/html_.  Once WordPress is all configured, navigate to http://web-server-ip/wp-admin and setup a WordPress account and site title.
+
+**NOTE:** I wasn't able to view the wp-admin page without disabling selinux on the web server, which can be done by running _sudo setenforce 0_.
+
+# Setup Replication for MySQL Servers
+After your WordPress works on one server, I began the replication process across multiple servers.  The first step is to make a couple of edits in the configuration file for MySQL on the primary database server.
+* Edit the mysqld.cnf file in the /ect/mysql/mysql.conf.d directory
+* Once in that file, go to the lines starting with server-id and log_bin and uncomment them
+
+After necessary edits have been made, restart MySQL and login as MySQL root through _sudo mysql -u root -p_.  Once logged in, you'll need to a couple of things in MySQL to ensure replication works.  Those steps are listed below:
+* CREATE USER 'replica'@'10.0.5.152' IDENTIFIED BY 'password'; (10.0.5.152 is the IP for u2-jackson)
+* GRANT REPLICATION SLAVE ON *.* TO 'replica'@'10.0.5.152';
+* SHOW MASTER STATUS;
+
+Write down the value that's listed in the File and Position columns after running the show master status query, you'll need them soon.  Exit the MySQL window and run a MySQL Dump, which can be done by running the command _sudo mysqldump -u root -p --databases wordpress --master-data > wordpress.sql_
