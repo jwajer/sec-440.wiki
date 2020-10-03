@@ -16,11 +16,11 @@ I answered Y for all of the prompts when selected and 0 for password strength.
 
 After MySQL was installed on the database servers, the next step would be to install some necessary packages on web01-jackson and web02-jackson.  Apache is already installed from previous labs, so I won't be covering that in this instruction set.  The next package that was installed on the web servers was PHP, the process to do so is described below:
 
-Installing and enabling the Remi repository for CentOS 7
+**Installing and enabling the Remi repository for CentOS 7:**
 * _sudo yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm_
 * _yum --disablerepo="*' --enablerepo="remi-safe" list php[7-9][0-9].x86_64_
 
-Installing PHP 7.4, the most current stable version of PHP for CentOS 7 as of time of writing:
+**Installing PHP 7.4, the most current stable version of PHP for CentOS 7 as of time of writing:**
 * _sudo yum-config-manager --enable remi-php74_
 * _sudo yum install php php-mysqlnd php-fpm_
 
