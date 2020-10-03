@@ -76,3 +76,5 @@ After the SQL database has been copied over, login as root to MySQL on the slave
 * MASTER_LOG_POS=XXX;
 
 After carefully inputting the above information, run _start slave;_ and check the slave status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
+
+In order to do replication on a third database server, the above process will need to be repeated, just replacing IP information to be correct for the third database server, which for me was 10.0.5.153.
