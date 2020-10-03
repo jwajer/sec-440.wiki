@@ -1,0 +1,31 @@
+# Initial Setup for Database Servers
+
+The first step of this project was to setup the database servers, which I named u1-jackson, u2-jackson, and u3-jackson.  I assigned them IP addresses of 10.0.5.151, 10.0.5.152, and 10.0.5.153 with a gateway of 10.0.5.1 and DNS servers of 10.0.5.1, 10.0.5.2, and 10.0.5.3.  Below are the commands that I ran on each of the database servers to get them setup:
+
+* _adduser jackson_
+* _usermod -aG sudo jackson_
+
+After basic operations for assigning IP addresses and creating a new sudo user were created, the next step was to install MySQL onto each of the database servers.  The process I used to do so is described below:
+
+* _sudo apt install mysql-server_
+* _sudo mysql_secure_installation_
+
+I answered Y for all of the prompts when selected and 0 for password strength.
+
+# Initial Setup for Web Servers
+
+After MySQL was installed on the database servers, the next step would be to install some necessary packages on web01-jackson and web02-jackson.  Apache is already installed from previous labs, so I won't be covering that in this instruction set.  The next package that was installed on the web servers was PHP, the process to do so is described below:
+
+Installing and enabling the Remi repository for CentOS 7
+* _sudo yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm_
+* _yum --disablerepo="*' --enablerepo="remi-safe" list php[7-9][0-9].x86_64_
+
+Installing PHP 7.4, the most current stable version of PHP for CentOS 7 as of time of writing:
+* _sudo yum-config-manager --enable remi-php74_
+* _sudo yum install php php-mysqlnd php-fpm_
+
+Just to make sure everything is all set with installing php, run the command _php --version_, you should see PHP 7.4.11, which is the version that was installed for me.
+
+Once PHP is installed, navigate to the /etc/php-fpm.d directory and edit the **www.conf** file with the editor of your choosing, I use nano.  Once inside the document, you will be looking for the directive called **listen**, which needs to be changed to /var/run/php-fpm/php-fpm.sock;  This changes php-fpm to listen on a local socket file to improve performance.
+
+After saving and exiting www.conf, enable and start php-fpm by running the command _sudo systemctl start php-fpm_
