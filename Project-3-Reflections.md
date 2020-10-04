@@ -27,3 +27,4 @@ Day 4 was spent researching and implementing replication for the MySQL databases
   * u3-jackson is the master of u1-jackson, and is subservient to u2-jackson
 * Continued with documentation on Github
 * Began writing reflections on Github
+* Configured keepalived for VRRP on u1, u2, and u3-jackson
