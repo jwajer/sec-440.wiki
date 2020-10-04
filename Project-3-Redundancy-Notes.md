@@ -49,6 +49,10 @@ You should make sure that you are able to login to the new MySQL user accounts t
 Now we get onto the main part of this documentation, installing WordPress on the web servers.  Navigate to the home directory by doing _cd ~_ and then downloading the latest release of WordPress by running _curl -O https://wordpress.org/latest.tar.gz_.  Once downloaded, the files need to be extracted by running _tar xzvf latest.tar.gz_.  WordPress comes with sample configurations to use as a base, which can be copied over to be detected by WordPress by running _cp ~/wordpress/wp-config-sample.php ~/wordpress/wp-config.php_.
 
 Once this has been done, you will need to open the wp-config.php file and make some changes to it in order to associate your WordPress instance with the remote database that was setup earlier.  You should see four lines one after another in the format define('DB_NAME', 'wordpress');.  Replace the values in the second half of the parentheses with the accurate values for your environment.  The four values that you will be filling in are DB_NAME, DB_USER, DB_PASSWORD, and DB_HOST.
+* ('DB_NAME', 'wordpress');
+* ('DB_USER', 'remotewpuser');
+* ('DB_PASSWORD', 'password-here');
+* ('DB_HOST', '10.0.5.151');
 
 After account information has been added to wp-config.php, copy the files and directories in ~/wordpress to the document root of Apache, which is at /var/www/html.  Perform this operation by running the command _sudo cp -a ~/wordpress/* /var/www/html_.  Once moved over, change the file ownership so that it belongs to the user apache, which can be done by running _sudo chown -R apache:apache /var/www/html_.  Once WordPress is all configured, navigate to http://web-server-ip/wp-admin and setup a WordPress account and site title.
 
