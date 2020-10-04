@@ -132,3 +132,22 @@ Once you inputted in the config file information, run the following commands to 
 * sudo systemctl start keepalived
 * sudo systemctl status keepalived
 * ip addr # On the primary device, you should see two IP addresses listed for the ens160 interface, the regular IP address and the VRRP one
+
+# References
+Krystal Blog MySQL Replication for Redundancy: https://blog.k.io/atech/mysql-mariadb-replication-redundancy
+
+VRRP in Four Simple Steps: https://medium.com/@abhilashkulkarni340/vrrp-and-4-simple-steps-to-set-it-up-on-ubuntu-454c46abb3b4
+
+How to Optimize WordPress Performance with MySQL Replication: https://www.digitalocean.com/community/tutorials/how-to-optimize-wordpress-performance-with-mysql-replication-on-ubuntu-14-04
+
+Install Wordpress on CentOS: https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/
+
+Setup Master-Slave Replication: https://www.codeproject.com/Articles/1216709/How-to-Setup-Master-Slave-Replication-in-MySQL-usi
+
+MySQL Replication Video: https://www.youtube.com/watch?v=HPJYY6FlUGU
+
+DigitalOcean Master Slave Replication: https://www.digitalocean.com/community/tutorials/how-to-set-up-master-slave-replication-in-mysql
+
+VPS Server Master to Master Replication: https://www.vpsserver.com/community/tutorials/9/setup-a-master-to-master-replication-between-two-mariadb-servers/
+
+MySQL Auto Failover using Keepalived: https://www.codeproject.com/Articles/1272428/MySQL-Auto-Failover-using-Keepalived-on-CentOS
