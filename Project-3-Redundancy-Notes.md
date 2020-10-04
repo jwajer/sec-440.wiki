@@ -86,3 +86,12 @@ To ensure that replication is working as expected, create a blog post on your Wo
 * _SELECT * FROM wp_posts;_
 
 That query will show quite a lot of content, but if you scroll up enough in an SSH window, you will see the content that you just made on your WordPress site.
+
+# Configure Keepalived for VRRP on Database VMs
+Assuming that you've followed the documentation thus far, then you should have just finished setting up Multi-Master replication for SQL databases.  The first step in setting up keepalived on the database servers is to make a quick config edit on each of the database boxes, which is detailed below.
+* Open and edit the /etc/sysctl.conf file
+* At the end of the file, add the line **net.ipv4.ip_nonlocal_bind=1**
+* Exit and save the file
+* Run the command _sudo sysctl -p_ to accept the changes
+
+On each of the database boxes, it's necessary to install keepalived, which can be done by running the command _sudo apt-get install keepalived_.  After it's installed, create the keepalived.conf file by running the command _sudo nano /etc/keepalived/keepalived.conf_.
