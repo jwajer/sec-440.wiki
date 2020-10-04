@@ -22,9 +22,9 @@ Day 3 was spent configuring MySQL on the database servers, as well as being frus
 Day 4 was spent researching and implementing replication for the MySQL databases.  At first, I implemented a Master - Slave - Slave replication scheme, which was then changed to a Multi-Master replication scheme.
 * Researched and implemented Master - Slave - Slave replication between u1, u2, and u3-jackson, with u1 being the master
 * After further research, implemented Multi-Master replication, the scheme for which is detailed below
-  * u1-jackson is the master of u2-jackson, and is subservient to u3-jackson
-  * u2-jackson is the master of u3-jackson, and is subservient to u1-jackson
-  * u3-jackson is the master of u1-jackson, and is subservient to u2-jackson
+  * u1-jackson is the master of u3-jackson, and is subservient to u2-jackson
+  * u2-jackson is the master of u1-jackson, and is subservient to u3-jackson
+  * u3-jackson is the master of u2-jackson, and is subservient to u1-jackson
 * Continued with documentation on Github
 * Began writing reflections on Github
 * Configured keepalived for VRRP on u1, u2, and u3-jackson
