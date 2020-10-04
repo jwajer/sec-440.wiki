@@ -31,3 +31,5 @@ Day 4 was spent researching and implementing replication for the MySQL databases
 
 ## Day 5
 The final day was spent troubleshooting a couple of annoying issues involving WordPress across the two web servers.  I was only able to access wp-admin from 10.0.5.100 (web01-jackson).  When attempting to navigate to 10.0.5.101/wp-admin, it redirected me to web01.  When web01 was brought down at first, content was not accessible on web02-jackson or via VRRP.  Eventually, content was able to be viewed on web02 with web01 shut off, but it took a very long time to load.  I was still able to curl the VRRP address with web01 disconnected as to be expected.
+
+In the middle of the second recording attempt for this project, my replication completely broke for MySQL.  I was able to make replication work again between u1-jackson and u3-jackson, but u2-jackson appears to be not replicating the data from those two servers when it was for Master - Slave - Slave the other day.  It's likely that I misconfigured something when setting up the Multi-Master replication scheme.
