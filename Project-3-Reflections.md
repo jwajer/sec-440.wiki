@@ -28,3 +28,6 @@ Day 4 was spent researching and implementing replication for the MySQL databases
 * Continued with documentation on Github
 * Began writing reflections on Github
 * Configured keepalived for VRRP on u1, u2, and u3-jackson
+
+## Day 5
+The final day was spent troubleshooting a couple of annoying issues involving WordPress across the two web servers.  I was only able to access wp-admin from 10.0.5.100 (web01-jackson).  When attempting to navigate to 10.0.5.101/wp-admin, it redirected me to web01.  When web01 was brought down at first, content was not accessible on web02-jackson or via VRRP.  Eventually, content was able to be viewed on web02 with web01 shut off, but it took a very long time to load.  I was still able to curl the VRRP address with web01 disconnected as to be expected.
