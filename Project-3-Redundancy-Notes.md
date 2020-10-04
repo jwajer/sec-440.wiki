@@ -99,26 +99,35 @@ Assuming that you've followed the documentation thus far, then you should have j
 * Exit and save the file
 * Run the command _sudo sysctl -p_ to accept the changes
 
-On each of the database boxes, it's necessary to install keepalived, which can be done by running the command _sudo apt-get install keepalived_.  After it's installed, create the keepalived.conf file by running the command _sudo nano /etc/keepalived/keepalived.conf_.  The config file should be blank since you just created it, but you can follow the template that I have below to create yours.
+On each of the database boxes, it's necessary to install keepalived, which can be done by running the command _sudo apt-get install keepalived_.  After it's installed, create the keepalived.conf file by running the command _sudo nano /etc/keepalived/keepalived.conf_.  The config file should be blank since you just created it, but you can follow the template that I have below to create yours.  Apologies for the weird Github formatting, my config file for keepalived is linked [here](https://github.com/jwajer/sec-440/blob/master/u1-keepalived.conf).
 
-vrrp_instance SQL_1 { 
-    interface ens160
-     state MASTER 
-     virtual_router_id 20
-     priority 150 #Priority of the other devices would be lower
-
-     unicast_src_ip 10.0.5.151 #IP of this device 
-    
-     unicast_peer{ 
-         10.0.5.152 #u2-jackson
-        10.0.5.153 #u3-jackson
-     } 
-
-     virtual_ipaddress { 
-         10.0.5.150/24
-     }
+vrrp_script check_mysql {
+     script "killall -0 mysql"
+     interval 2 #Checks every 2 seconds
+     weight 2 # Adds 2 to weight
 }
 
+vrrp_instance SQL_1 {
+     interface ens160
+     state MASTER
+     virtual_router_id 20
+     priority 150
+    
+     unicast_src_ip 10.0.5.151
+
+     unicast_peer {
+         10.0.5.152
+         10.0.5.153
+     }
+
+     track_script {
+          check_mysql
+     }
+
+     virtual_ipaddress {
+          10.0.5.150/24
+     }
+}
 Once you inputted in the config file information, run the following commands to make sure that everything is working properly.
 * sudo systemctl start keepalived
 * sudo systemctl status keepalived
