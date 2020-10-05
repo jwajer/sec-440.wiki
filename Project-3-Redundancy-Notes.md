@@ -84,7 +84,7 @@ Once that's done, login to MySQL as root on the subservient server and run the q
 
 After carefully inputting the above information, run _start slave;_ and check the status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
 
-In order to ensure that if two of the servers go down, WordPress is still able to properly function on the backend, I implemented a Multi-Master Replication scheme.  In my environment u1-jackson (10.0.5.151) is the primary of u3-jackson (10.0.5.153), u2-jackson is the primary of u1-jackson (10.0.5.151), and u3-jackson is the primary of u2-jackson.  With this setup, each of the servers is a primary to one server, and beholden to the other server.  To create this replication scheme, I followed the same syntax and method described above, but changed out variable values when necessary.
+In order to ensure that if two of the servers go down, WordPress is still able to properly function on the backend, I implemented a Multi-Primary Replication scheme.  In my environment u1-jackson (10.0.5.151) is the primary of u3-jackson (10.0.5.153), u2-jackson is the primary of u1-jackson (10.0.5.151), and u3-jackson is the primary of u2-jackson.  With this setup, each of the servers is a primary to one server, and beholden to the other server.  To create this replication scheme, I followed the same syntax and method described above, but changed out variable values when necessary.
 
 To ensure that replication is working as expected, create a blog post on your WordPress site and then save it, then run the following queries on your database servers:
 * _use wordpress;_
