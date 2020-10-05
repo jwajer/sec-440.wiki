@@ -58,7 +58,7 @@ After account information has been added to wp-config.php, copy the files and di
 
 **NOTE:** I wasn't able to view the wp-admin page without disabling selinux on the web server, which can be done by running _sudo setenforce 0_.
 
-# Configure Multi-Master Replication for MySQL Servers
+# Configure Multi-Primary Replication for MySQL Servers
 After your WordPress works on one server, I began the replication process across multiple servers.  The first step is to make a couple of edits in the configuration file for MySQL on the primary database server.
 * Edit the mysqld.cnf file in the /ect/mysql/mysql.conf.d directory
 * Once in that file, go to the lines starting with server-id and log_bin and uncomment them
@@ -71,9 +71,9 @@ After necessary edits have been made, restart MySQL and login as MySQL root thro
 
 Write down the values that are listed in the File and Position columns after running the show master status query, you'll need them soon.  Exit the MySQL window and run a MySQL Dump, which can be done by running the command _sudo mysqldump -u root -p --opt wordpress > wordpress.sql_.  Next, copy over the dumped SQL database to your second web server using scp, I copied the file over to the home directory for my jackson user.
 
-After the SQL database has been copied over, login as root to MySQL on the slave server and create a database called wordpress.  After creating the new database, log back into MySQL, but we'll do it in a slightly different way this time.  This time, log in using the syntax _sudo mysql -u root -p wordpress < /path/to/wordpress.sql_.  Then, open the mysqld.cnf file and find the lines titled **server-id** and **log_bin**.  Uncomment both the lines, but change the **server-id** value to 2.  For the third server, every change you make to the config for the second server would be the same, but set the **server-id** value to 3.  Next, navigate to the **binlog_do_db** line and replace the default value with wordpress, exit and save the file, then restart the service.  
+After the SQL database has been copied over, login as root to MySQL on the non-primary server and create a database called wordpress.  After creating the new database, log back into MySQL, but we'll do it in a slightly different way this time.  This time, log in using the syntax _sudo mysql -u root -p wordpress < /path/to/wordpress.sql_.  Then, open the mysqld.cnf file and find the lines titled **server-id** and **log_bin**.  Uncomment both the lines, but change the **server-id** value to 2.  For the third server, every change you make to the config for the second server would be the same, but set the **server-id** value to 3.  Next, navigate to the **binlog_do_db** line and replace the default value with wordpress, exit and save the file, then restart the service.  
 
-Once that's done, login to MySQL as root on the subservient server and run the query _stop slave;_.  After stopping the slave function, you'll need to configure the information for the master database, which has to be typed in very carefully, as instead of putting semicolons at the end of each line, you put a comma, with the exception of the last line, where you still use a semicolon. The last two variables, **MASTER_LOG_FILE** and **MASTER_LOG_POS**, use the information gained from the primary server when running the _show master status;_ query. Copy the format below, but replace the variable values with your own.
+Once that's done, login to MySQL as root on the subservient server and run the query _stop slave;_.  After stopping the slave function, you'll need to configure the information for the primary database, which has to be typed in very carefully, as instead of putting semicolons at the end of each line, you put a comma, with the exception of the last line, where you still use a semicolon. The last two variables, **MASTER_LOG_FILE** and **MASTER_LOG_POS**, use the information gained from the primary server when running the _show master status;_ query. Copy the format below, but replace the variable values with your own.
 
 * CHANGE MASTER TO
 * MASTER_HOST='10.0.5.151',
@@ -82,9 +82,9 @@ Once that's done, login to MySQL as root on the subservient server and run the q
 * MASTER_LOG_FILE='mysql-bin.xxxxxx'.
 * MASTER_LOG_POS=XXX;
 
-After carefully inputting the above information, run _start slave;_ and check the slave status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
+After carefully inputting the above information, run _start slave;_ and check the status by running _show slave status\g_.  At this point in time, you should be all set to go for replication between two database servers.
 
-In order to ensure that if two of the servers go down, WordPress is still able to properly function on the backend, I implemented a Multi-Master Replication scheme.  In my environment u1-jackson (10.0.5.151) is the master of u3-jackson (10.0.5.153), u2-jackson is the master of u1-jackson (10.0.5.151), and u3-jackson is the master of u2-jackson.  With this setup, each of the servers is a master to one server, and subservient to the other server.  To create this replication scheme, I followed the same syntax and method described above, but changed out variable values when necessary.
+In order to ensure that if two of the servers go down, WordPress is still able to properly function on the backend, I implemented a Multi-Master Replication scheme.  In my environment u1-jackson (10.0.5.151) is the primary of u3-jackson (10.0.5.153), u2-jackson is the primary of u1-jackson (10.0.5.151), and u3-jackson is the primary of u2-jackson.  With this setup, each of the servers is a primary to one server, and beholden to the other server.  To create this replication scheme, I followed the same syntax and method described above, but changed out variable values when necessary.
 
 To ensure that replication is working as expected, create a blog post on your WordPress site and then save it, then run the following queries on your database servers:
 * _use wordpress;_
@@ -93,7 +93,7 @@ To ensure that replication is working as expected, create a blog post on your Wo
 That query will show quite a lot of content, but if you scroll up enough in an SSH window, you will see the content that you just made on your WordPress site.
 
 # Configure Keepalived for VRRP on Database VMs
-Assuming that you've followed the documentation thus far, then you should have just finished setting up Multi-Master replication for SQL databases.  The first step in setting up keepalived on the database servers is to make a quick config edit on each of the database boxes, which is detailed below.
+Assuming that you've followed the documentation thus far, then you should have just finished setting up Multi-Primary replication for SQL databases.  The first step in setting up keepalived on the database servers is to make a quick config edit on each of the database boxes, which is detailed below.
 * Open and edit the /etc/sysctl.conf file
 * At the end of the file, add the line **net.ipv4.ip_nonlocal_bind=1**
 * Exit and save the file
@@ -142,12 +142,12 @@ How to Optimize WordPress Performance with MySQL Replication: https://www.digita
 
 Install Wordpress on CentOS: https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/
 
-Setup Master-Slave Replication: https://www.codeproject.com/Articles/1216709/How-to-Setup-Master-Slave-Replication-in-MySQL-usi
+Setup Replication: https://www.codeproject.com/Articles/1216709/How-to-Setup-Master-Slave-Replication-in-MySQL-usi
 
 MySQL Replication Video: https://www.youtube.com/watch?v=HPJYY6FlUGU
 
-DigitalOcean Master Slave Replication: https://www.digitalocean.com/community/tutorials/how-to-set-up-master-slave-replication-in-mysql
+DigitalOcean Replication: https://www.digitalocean.com/community/tutorials/how-to-set-up-master-slave-replication-in-mysql
 
-VPS Server Master to Master Replication: https://www.vpsserver.com/community/tutorials/9/setup-a-master-to-master-replication-between-two-mariadb-servers/
+VPS Server Replication: https://www.vpsserver.com/community/tutorials/9/setup-a-master-to-master-replication-between-two-mariadb-servers/
 
 MySQL Auto Failover using Keepalived: https://www.codeproject.com/Articles/1272428/MySQL-Auto-Failover-using-Keepalived-on-CentOS
