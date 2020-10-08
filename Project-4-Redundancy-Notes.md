@@ -30,3 +30,6 @@ Amazon Web Services, or AWS for short, is Amazon's cloud service solution that a
 * When prompted to select a security group, select the group that you recently created
 * Assuming everything is all set, select **Review and launch** and then **Launch**
 * You will be prompted to select a key pair.  Select an existing key pair, the one that you made earlier, and then check the box saying that you have the pem file.  Once that's all set, select **Launch**
+
+## Connect to Instance
+In order to connect to your instance, you'll need its public DNS name.  This can be found by going under the Instances menu in AWS and then clicking on the instance that you just made.  Once your instance is up and running, you should see the public DNS name in the middle column of the Instance details page.  Open a command prompt and ssh into your machine with the following format: ssh ubuntu@public-dns-name-goes-here -i key-file-here
