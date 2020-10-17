@@ -90,7 +90,7 @@ phpinfo();
 
 Once the file has been saved and closed, you should be able to navigate to http://ip-address-here/info.php where you should see information about PHP on your system.  If you see that, then your PHP configuration is all good to go and you are in the clear to delete the info.php file.
 
-# Configuring HTTPS
+# Configuring HTTPS for Apache
 ## Creating a Self-Signed SSL Certificate
 In order to access the AWS web server securely over HTTPS, we need to create a self-signed SSL certificate.  It is possible to create a separate CA and create a certificate on that, but for the purposes of this project, a self-signed certificate will do.  Generating the certificate itself only takes a single command, which I have put below:
 * _sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt_
@@ -111,4 +111,44 @@ After the appropriate edits have been made to files, you need to enable the chan
 
 After the config test said your syntax was OK and you restarted apache2, navigate to your server via HTTPS.  You should get a certificate authority invalid warning, but feel free to ignore that, your site has a certificate, it's just self-signed.
 
-# Installing WordPress
+# Installing WordPress and Prerequisites
+After the LAMP Stack and HTTPS have been properly configured, now it's time to install WordPress onto the server.  Because of the steps that we did earlier in naming our domain WordPress, the process is made a little bit easier as directories have already been made for WordPress information.
+
+## Preparing MySQL for WordPress
+Before actually installing WordPress, you need to create the MySQL database for WordPress to use.  The process for doing this is laid out below.
+* _sudo mysql -u root -p_
+* _CREATE DATABASE wordpress DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;_
+* _GRANT ALL ON wordpress.* TO 'wordpressuser'@'localhost' IDENTIFIED BY 'password-here';_
+* _FLUSH PRIVILEGES;_
+* _EXIT;_
+
+## Making Changes to Apache and PHP
+The last things to do before installing WordPress itself is to install some more PHP extensions and allow .htaccess overrides and rewrites in Apache.
+* _sudo apt install php-curl php-gd php-mbstring php-xml php-smlrpc php-soap php-intl php-zip_
+* _sudo systemctl restart apache2_
+* Edit _/etc/apache2/sites-available/wordpress.conf_ to add AllowOverride All for the _/var/www/wordpress_ directory.  I have the setup for it in my wordpress.conf file linked earlier in this documentation.
+* _sudo a2enmod rewrite_
+* _sudo apache2ctl configtest_
+* _sudo systemctl restart apache2_
+
+## Installing WordPress
+Now that the prerequisites have been taken care of, we can now install WordPress.  It only takes a small handful of commands to install WordPress, which I've detailed below.
+* Move to the _/tmp_ directory
+* _curl -O https://wordpress.org/latest.tar/gz
+* tar xzvf latest.tar.gz
+
+Those above commands install and extract the compressed file to create the WordPress directory structure.  Now we need to create an empty .htaccess file to be used by WordPress later and move the WordPress content to its new home.
+* _touch /tmp/wordpress/.htaccess_
+* _cp /tmp/wordpress/wp-config-sample.php /tmp/wordpress/wp-config.php_
+* _mkdir /tmp/wordpress/wp-content/upgrade_
+* _sudo cp -a /tmp/wordpress/. /var/www/wordpress_
+
+## Configuring WordPress
+After WordPress has moved to its new home, permission changes need to be made to make sure everything works as intended.
+* _sudo chown -R www-data:www-data /var/www/wordpress_
+* _sudo find /var/www/wordpress/ -type d -exec chmod 750 {} \;_
+* _sudo find /var/www/wordpress/ -type f -exec chmod 640 {} \;_
+
+After permissions have been setup, the final step before setting up WordPress on the web end is to make sure WordPress knows where to find its corresponding database.  To do this edit the _/var/www/wordpress/wp-config.php_ file and add in the correct values for the DB_NAME, DB_USER, and DB_PASSWORD fields.  In addition, add in the line _define('FS_METHOD', 'direct');_ to set the method that WordPress should use to write to the file system.
+
+Finally, navigate to your web server over HTTPS, and if everything is configured right, you should be presented with the WordPress setup screen asking what language you want to use.
