@@ -90,6 +90,25 @@ phpinfo();
 
 Once the file has been saved and closed, you should be able to navigate to http://ip-address-here/info.php where you should see information about PHP on your system.  If you see that, then your PHP configuration is all good to go and you are in the clear to delete the info.php file.
 
-# Creating a Self-Signed SSL Certificate
+# Configuring HTTPS
+## Creating a Self-Signed SSL Certificate
 In order to access the AWS web server securely over HTTPS, we need to create a self-signed SSL certificate.  It is possible to create a separate CA and create a certificate on that, but for the purposes of this project, a self-signed certificate will do.  Generating the certificate itself only takes a single command, which I have put below:
 * _sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt_
+
+Once you run the above command, you'll be presented a number of prompts to fill out, which in order are Country Name, State or Province Name, Locality Name, Organization Name, Organizational Unit Name, Common Name, and Email Address.  The most important name is Common Name as you will need to enter the domain name asssociated with the server, I entered in www.wordpress for this field.
+
+## Configuring Apache to use SSL
+Now that the key and certificate have been made and are in the /etc/ssl directory, we need to configure Apache to make use of them so we can get to the web server over HTTPS.  The first step is to create a file called ssl-params in the _etc/apache2/conf-available_ directory.  My ssl-params.conf file can be found here.
+
+Next, the file _etc/apache2/sites-available/default-ssl.conf_ file needs to be modified and the fields ServerAdmin, DocumentRoot, SSLCertificateFile, and SSLCertificateKeyFile need to have their values changed to the correct values for your server and the field ServerName needs to be added.
+
+After the appropriate edits have been made to files, you need to enable the changes.
+* _sudo a2enmod ssl_
+* _sudo a2enmod headers_
+* _sudo a2ensite default-ssl_
+* _sudo a2enconf ssl-params_
+* _sudo apache2ctl configtest_
+
+After the config test said your syntax was OK and you restarted apache2, navigate to your server via HTTPS.  You should get a certificate authority invalid warning, but feel free to ignore that, your site has a certificate, it's just self-signed.
+
+# Installing WordPress
