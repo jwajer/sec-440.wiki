@@ -32,4 +32,29 @@ Amazon Web Services, or AWS for short, is Amazon's cloud service solution that a
 * You will be prompted to select a key pair.  Select an existing key pair, the one that you made earlier, and then check the box saying that you have the pem file.  Once that's all set, select **Launch**
 
 ## Connect to Instance
-In order to connect to your instance, you'll need its public DNS name.  This can be found by going under the Instances menu in AWS and then clicking on the instance that you just made.  Once your instance is up and running, you should see the public DNS name in the middle column of the Instance details page.  Open a command prompt and ssh into your machine with the following format: ssh ubuntu@public-dns-name-goes-here -i key-file-here
+In order to connect to your instance, you'll need its public DNS name.  This can be found by going under the Instances menu in AWS and then clicking on the instance that you just made.  Once your instance is up and running, you should see the public DNS name in the middle column of the Instance details page.  Open a command prompt and ssh into your machine with the following format: _ssh ubuntu@public-dns-name-goes-here -i key-file-here_
+
+# Setting up the LAMP Stack
+Once you are SSHed into the AWS Ubuntu machine, the first step that needs to be done is to install the LAMP Stack.  The LAMP Stack consists of Linux, Apache, MySQL, and PHP.  Linux is already taken care of since it's the OS, so we'll need to install Apache, MySQL, and PHP.
+
+## Installing Apache
+First, we need to install Apache and configure Apache, which is fairly simple to do.
+* _sudo apt update_
+* _sudo apt install apache2_
+
+If you setup your security group in AWS to allow HTTP traffic, then you should be able to go to http://public-server-ip to see the default Apache webpage.  If your security group doesn't allow HTTP, you'll have to wait until a bit later to access it.
+
+## Installing and Configuring MySQL
+After Apache is installed, then we'll need to install MySQL to serve as the database portion for the web application that we are using for this particular project, WordPress.  WordPress was used in the last project, but this is overall a simpler implementation of WordPress that came with far fewer errors needing to be solved.
+* _sudo apt install mysql-server_
+* _sudo mysql_secure_installation_
+
+Go through the prompts for mysql_secure_installation and select Y when asked, including for the password validation plugin.
+
+Once MySQL is installed, login to mysql as root by doing _sudo mysql -u root -p_ and then run the query _SELECT user,authentication_string,plugin,host FROM mysql.user;_.  The table shows that the MySQL root user isn't authenticated using the traditional auth_socket plugin, which needs to be changed.  To do that, run the below queries.
+* _ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password-here';_
+* _FLUSH PRIVILEGES;_
+
+If you run the SELECT user query again, you'll see that root is now authenticated with a password.  Once that's all set, feel free to exit out of the MySQL shell.
+
+## Installing PHP
