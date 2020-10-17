@@ -152,3 +152,17 @@ After WordPress has moved to its new home, permission changes need to be made to
 After permissions have been setup, the final step before setting up WordPress on the web end is to make sure WordPress knows where to find its corresponding database.  To do this edit the _/var/www/wordpress/wp-config.php_ file and add in the correct values for the DB_NAME, DB_USER, and DB_PASSWORD fields.  In addition, add in the line _define('FS_METHOD', 'direct');_ to set the method that WordPress should use to write to the file system.
 
 Finally, navigate to your web server over HTTPS, and if everything is configured right, you should be presented with the WordPress setup screen asking what language you want to use.
+
+# Setting up OAuth Authentication on WordPress with Spotify
+After you set up WordPress and are logged in, the final part of this project is to setup OAuth Authentication with a Federated Identity.  The Identity that I chose for this project was Spotify, although that wasn't the first one that I attempted.  I first tried to setup OAuth Authentication using Reddit, but it didn't show attribute mapping items that were required to setup the authentication.  After Reddit didn't end up working out, I decided to try Spotify as my identity provider, and I was able to set that up fairly easily and tested it to make sure it worked, and it did.  I have outlined the process that I used to setup this authentication method below.
+
+* In WordPress, install and activate the plugin called OAuth Single Sign On - SSO (OAuth Client) by miniOrange.
+* In the miniOrange menu, select Spotify from the list of pre-configured apps
+* Go to https://developer.spotify.com/dashboard/applications and login to Spotify
+* Select **Create an App** and follow the prompts to create the app
+* Once the app has been created, select **Edit Settings** and copy and paste the Redirect/Callback URL from the miniOrange menu into the Redirect URIs field in the Spotify menu and click **Save**
+* Copy and paste the Client ID and Client Secret from Spotify into the respective fields in the miniOrange menu
+* Click **Save Settings** and **Test Configuration** and then go to the Attribute Mapping tab
+* Select the correct field for the Username variable, for me it was id, and save
+* Go under the Widgets section under Appearance and drag miniOrange OAuth to Footer #1
+* To make sure everything works, log out and click the Login with Spotify button
