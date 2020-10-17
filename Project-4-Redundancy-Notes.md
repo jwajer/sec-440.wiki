@@ -62,3 +62,30 @@ PHP allows the display of dynamic content that will be used on WordPress, and is
 * _sudo apt install php libapache2-mod-php php-mysql_
 
 Once PHP is installed, we need to tell Apache to prefer PHP files over other types of files, such as HTML, which is what many are used to when configuring Apache.  To do this, we need to edit the file _/etc/apache2/mods-enabled/dir.conf_ file and move index.php in front of index.html in the list of files.  Once that's all set, save and exit the file, and then restart apache2.
+
+## Setting up a Virtual Host
+When using Apache, you can set up a virtual host to encapsulate configuration details.  **NOTE:** This didn't allow me to navigate to my chosen hostname of www.wordpress no matter what I did, but I still set this up regardless as I used the created directory for my WordPress server.  If you use a different domain name than I did, change all instances of WordPress below with your desired domain name.
+* sudo mkdir /var/www/wordpress
+
+Once the directory has been created, you need to change ownership and permissions to the directory to make it usable.
+* sudo chown -R $USER:$USER /var/www/wordpress
+* sudo chmod -R 755 /var/www/wordpress
+
+To test to make sure things are working properly, make a file called index.html in the /var/www/wordpress directory.  My version of index.html can be seen here.
+
+A virtual host file will need to be created so that Apache knows to serve the content on your website.  There's already a default file called 000-default.conf, but you'll need to make one called wordpress.conf in the /etc/apache2/sites-available directory.  My version of wordpress.conf can be viewed here.
+
+Once the file has been created, you'll need to enable the new site and disable the old site, as by default, 000-default would take priority.  To do this, run the below commands.
+* _sudo a2ensite wordpress.conf_
+* _sudo a2dissite 000-default.conf_
+* _sudo apache2ctl configtest_
+
+Assuming everything is all good with your syntax, you should see the Syntax OK output from the last command you ran.  Once you see that, run the command _sudo systemctl restart apache2_.  In theory, you should be able to browse to your domain name.
+
+## Make Sure PHP Works
+The last thing to test before we can officially say that the LAMP Stack is all good to go is to make sure that PHP is properly configured on the system.  We can test this by making a very simple PHP script in an info.php file in the /var/www/wordpress directory.  The simple PHP script is detailed below:
+<?
+phpinfo();
+?>
+
+Once the file has been saved and closed, you should be able to navigate to http://ip-address-here/info.php where you should see information about PHP on your system.  If you see that, then your PHP configuration is all good to go and you are in the clear to delete the info.php file.
