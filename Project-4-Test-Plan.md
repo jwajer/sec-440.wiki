@@ -1,0 +1,2 @@
+* Open up Firefox along with the Network tab available by pressing F12 and load the web server
+* If logged into the web server, log out and sign in with Spotify with the Network tab visible to showcase the fact that Spotify handles the login
