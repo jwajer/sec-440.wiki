@@ -57,4 +57,8 @@ Once MySQL is installed, login to mysql as root by doing _sudo mysql -u root -p_
 
 If you run the SELECT user query again, you'll see that root is now authenticated with a password.  Once that's all set, feel free to exit out of the MySQL shell.
 
-## Installing PHP
+## Installing and Configuring PHP
+PHP allows the display of dynamic content that will be used on WordPress, and is also able to run scripts and connect to MySQL databases to get information.  Installing PHP is pretty simple and can be done with just a single command:
+* _sudo apt install php libapache2-mod-php php-mysql_
+
+Once PHP is installed, we need to tell Apache to prefer PHP files over other types of files, such as HTML, which is what many are used to when configuring Apache.  To do this, we need to edit the file _/etc/apache2/mods-enabled/dir.conf_ file and move index.php in front of index.html in the list of files.  Once that's all set, save and exit the file, and then restart apache2.
