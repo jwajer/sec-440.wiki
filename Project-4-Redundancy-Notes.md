@@ -89,3 +89,7 @@ phpinfo();
 ?>
 
 Once the file has been saved and closed, you should be able to navigate to http://ip-address-here/info.php where you should see information about PHP on your system.  If you see that, then your PHP configuration is all good to go and you are in the clear to delete the info.php file.
+
+# Creating a Self-Signed SSL Certificate
+In order to access the AWS web server securely over HTTPS, we need to create a self-signed SSL certificate.  It is possible to create a separate CA and create a certificate on that, but for the purposes of this project, a self-signed certificate will do.  Generating the certificate itself only takes a single command, which I have put below:
+* _sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt_
