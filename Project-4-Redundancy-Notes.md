@@ -166,6 +166,3 @@ After you set up WordPress and are logged in, the final part of this project is 
 * Select the correct field for the Username variable, for me it was id, and save
 * Go under the Widgets section under Appearance and drag miniOrange OAuth to Footer #1
 * To make sure everything works, log out and click the Login with Spotify button
-
-# References
-* https://plugins.miniorange.com/guide-to-configure-spotify-as-oauth-server
