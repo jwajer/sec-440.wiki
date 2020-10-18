@@ -166,3 +166,9 @@ After you set up WordPress and are logged in, the final part of this project is 
 * Select the correct field for the Username variable, for me it was id, and save
 * Go under the Widgets section under Appearance and drag miniOrange OAuth to Footer #1
 * To make sure everything works, log out and click the Login with Spotify button
+
+# References
+* https://plugins.miniorange.com/guide-to-configure-spotify-as-oauth-server
+* https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-18-04
+* https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-18-04
+* https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-ubuntu-18-04
