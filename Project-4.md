@@ -1,4 +1,4 @@
 * [[Project 4 Reflections]]
 * [[Project 4 Redundancy Notes]]
 * [[Project 4 Test Plan]]
-* [Panopto Video Link](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=bf8ae2f4-dbce-438b-ae22-ac5801303d20) **Should only work for people with Champlain login**
+* [Panopto Video Link](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4789a0cc-8477-4a42-b222-ac58013dee1b) **Should only work for people with Champlain login**
