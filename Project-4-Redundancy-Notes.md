@@ -71,9 +71,9 @@ Once the directory has been created, you need to change ownership and permission
 * sudo chown -R $USER:$USER /var/www/wordpress
 * sudo chmod -R 755 /var/www/wordpress
 
-To test to make sure things are working properly, make a file called index.html in the /var/www/wordpress directory.  My version of index.html can be seen here.
+To test to make sure things are working properly, make a file called index.html in the /var/www/wordpress directory.  My version of index.html can be seen [here](https://github.com/jwajer/sec-440/blob/master/index.html).
 
-A virtual host file will need to be created so that Apache knows to serve the content on your website.  There's already a default file called 000-default.conf, but you'll need to make one called wordpress.conf in the /etc/apache2/sites-available directory.  My version of wordpress.conf can be viewed here.
+A virtual host file will need to be created so that Apache knows to serve the content on your website.  There's already a default file called 000-default.conf, but you'll need to make one called wordpress.conf in the /etc/apache2/sites-available directory.  My version of wordpress.conf can be viewed [here](https://github.com/jwajer/sec-440/blob/master/wordpress.conf).
 
 Once the file has been created, you'll need to enable the new site and disable the old site, as by default, 000-default would take priority.  To do this, run the below commands.
 * _sudo a2ensite wordpress.conf_
@@ -98,7 +98,7 @@ In order to access the AWS web server securely over HTTPS, we need to create a s
 Once you run the above command, you'll be presented a number of prompts to fill out, which in order are Country Name, State or Province Name, Locality Name, Organization Name, Organizational Unit Name, Common Name, and Email Address.  The most important name is Common Name as you will need to enter the domain name asssociated with the server, I entered in www.wordpress for this field.
 
 ## Configuring Apache to use SSL
-Now that the key and certificate have been made and are in the /etc/ssl directory, we need to configure Apache to make use of them so we can get to the web server over HTTPS.  The first step is to create a file called ssl-params in the _etc/apache2/conf-available_ directory.  My ssl-params.conf file can be found here.
+Now that the key and certificate have been made and are in the /etc/ssl directory, we need to configure Apache to make use of them so we can get to the web server over HTTPS.  The first step is to create a file called ssl-params in the _etc/apache2/conf-available_ directory.  My ssl-params.conf file can be found [here](https://github.com/jwajer/sec-440/blob/master/ssl-params.conf).
 
 Next, the file _etc/apache2/sites-available/default-ssl.conf_ file needs to be modified and the fields ServerAdmin, DocumentRoot, SSLCertificateFile, and SSLCertificateKeyFile need to have their values changed to the correct values for your server and the field ServerName needs to be added.
 
