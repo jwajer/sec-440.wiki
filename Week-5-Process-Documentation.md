@@ -19,7 +19,7 @@ The first step to get Shadowsocks to work on our Ubuntu Desktop VM, we need to a
 * _sudo apt update_
 * _sudo apt install shadowsocks-libev_
 
-Next, we had to make the file _/etc/shadowsocks-libev/local-config.json_, which can be found [[here]].  That file served as the configuration file for our client.
+Next, we had to make the file _/etc/shadowsocks-libev/local-config.json_, which can be found [here](https://github.com/jwajer/sec-440/blob/master/Shadow%20Project/local-config.json).  That file served as the configuration file for our client.
 
 Shadowsocks's server component is configured to start automatically, so to run it as a client, we had to stop the server component and start the client component, which can be done through the following commands:
 * _sudo systemctl stop shadowsocks-libev_
