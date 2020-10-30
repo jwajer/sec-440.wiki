@@ -12,4 +12,13 @@ Once the AWS instance has been initialized and you have SSHed into it, run the f
 # Configuring Shadowshocks
 In order to configure Shadowsocks, you'll need to edit a JSON file.  The file is _/etc/shadowsocks-libev/config.json_.  Once in the file, make the config file similar to the one [[here]].
 
-You'll need to allow port 8388 traffic on the AWS VM by running the command _ufw allow 8388_.  Once the port is allowed, restart the shadowsocks service by _systemctl restart shadowsocks_
+You'll need to allow port 8388 traffic on the AWS VM by running the command _ufw allow 8388_.  Once the port is allowed, restart the shadowsocks service by _systemctl restart shadowsocks-libev_
+
+## Configuring Shadowsocks on Ubuntu Client
+In order to set up Shadowsocks on our Ubuntu Desktop client, run the following command in :
+* _sudo apt-get install shadowsocks-libev_
+
+Once Shadowsocks is installed, you'll need to install a GUI application to be able to connect to our Shadowsocks server hosted in AWS EC2.  The commands to do so are shown below:
+* _sudo add-apt-repository ppa:hzwhuang/ss-qt5_
+* _sudo apt-get update_
+* _sudo apt-get install shadowsocks-qt5_
