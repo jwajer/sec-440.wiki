@@ -34,5 +34,5 @@ After the Shadowsocks client service was all set and configured with verificatio
 # References
 https://www.linuxbabe.com/linux-server/setup-your-own-shadowsocks-server-on-debian-ubuntu-centos
 https://upcloud.com/community/tutorials/install-shadowsocks-libev-socks5-proxy/
-https://qz.com/1072701/meet-shadowsocks-the-underground-tool-that-chinas-coders-use-to-blast-through-the-great-firewall/ (Links to an external site.)
+https://qz.com/1072701/meet-shadowsocks-the-underground-tool-that-chinas-coders-use-to-blast-through-the-great-firewall
 https://github.com/shadowsocks
