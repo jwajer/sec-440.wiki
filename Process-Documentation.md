@@ -18,7 +18,3 @@ You'll need to allow port 8388 traffic on the AWS VM by running the command _ufw
 In order to set up Shadowsocks on our Ubuntu Desktop client, run the following command in :
 * _sudo apt-get install shadowsocks-libev_
 
-Once Shadowsocks is installed, you'll need to install a GUI application to be able to connect to our Shadowsocks server hosted in AWS EC2.  The commands to do so are shown below:
-* _sudo add-apt-repository ppa:hzwhuang/ss-qt5_
-* _sudo apt-get update_
-* _sudo apt-get install shadowsocks-qt5_
