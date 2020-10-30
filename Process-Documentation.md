@@ -2,7 +2,7 @@
 Shadowsocks is a secure socks5 proxy to protect internet traffic that's an open source protocol project that was and still is being used to bypass internet censorship in mainland China.
 
 # Basic Configurations
-We have two separate VMs to use for this project, one is an Ubuntu 20.04 Server AWS instance and the other is a Ubuntu 20.04 local VM with a GUI.  For the AWS security group, we allowed SSH on port 22, HTTP on port 80, and port 8388, which is the port used by Shadowsocks.
+We have two separate VMs to use for this project, one is an Ubuntu 20.04 Server AWS instance and the other is a Windows 10 Desktop local VM.  For the AWS security group, we allowed SSH on port 22, HTTP on port 80, and port 8388, which is the port used by Shadowsocks.
 
 ## Setting up AWS Instance
 Once the AWS instance has been initialized and you have SSHed into it, run the following commands to get the basics all squared away:
@@ -14,7 +14,19 @@ In order to configure Shadowsocks, you'll need to edit a JSON file.  The file is
 
 You'll need to allow port 8388 traffic on the AWS VM by running the command _ufw allow 8388_.  Once the port is allowed, restart the shadowsocks service by _systemctl restart shadowsocks-libev_
 
-## Configuring Shadowsocks on Ubuntu Client
-In order to set up Shadowsocks on our Ubuntu Desktop client, run the following command in :
-* _sudo apt-get install shadowsocks-libev_
+## Configuring Shadowsocks on Ubuntu Desktop VM
+The first step to get Shadowsocks to work on our Ubuntu Desktop VM, we need to actually install Shadowsocks.  This can be done by running the following commands:
+* _sudo apt update_
+* _sudo apt install shadowsocks-libev_
 
+Next, we had to make the file _/etc/shadowsocks-libev/local-config.json_, which can be found [[here]].  That file served as the configuration file for our client.
+
+Shadowsocks's server component is configured to start automatically, so to run it as a client, we had to stop the server component and start the client component, which can be done through the following commands:
+* _sudo systemctl stop shadowsocks-libev_
+* _sudo systemctl disable shadowsocks-libev_
+* _sudo systemctl start shadowsocks-libev-local@local-config.service_
+* _sudo systemctl enable shadowsocks-libev-local@local-config.service_
+* _sudo systemctl status shadowsocks-libev-local@local-config.service_
+
+## Setting up Firefox to use the Shadowsocks Proxy
+After the Shadowsocks client service was all set and configured with verification from running the last status command listed above, the next step is to configure Firefox to use our new Shadowsocks proxy to route traffic through.  In Firefox, enter the Edit menu and click **Preferences**.  Once there, scroll down to the bottom and click the Settings... button under **Network Settings**.  Once inside, select **Manual proxy configuration** and under SOCKS_Host, put the local listening address of 127.0.0.1 with port 1080.  Enable SOCKS v5 and ensure that both **Proxy DNS when using SOCKS v5** and **Enable DNS over HTTPS** are both checkmarked.  Once done, save settings and navigate to **https://ifconfig.me** to make sure that our public address is the public IP for our AWS server, which in our case it was.
