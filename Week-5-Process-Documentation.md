@@ -1,6 +1,5 @@
 # Shadowsocks
 Shadowsocks is a secure socks5 proxy to protect internet traffic that's an open source protocol project that was and still is being used to bypass internet censorship in mainland China.
-
 # Basic Configurations
 We have two separate VMs to use for this project, one is an Ubuntu 20.04 Server AWS instance and the other is a Ubuntu 20.04 Desktop local VM.  For the AWS security group, we allowed SSH on TCP port 22, HTTP on TCP port 80, HTTPS on TCP port 443, and port 8388 for both TCP and UDP, which is the port used by Shadowsocks.
 
