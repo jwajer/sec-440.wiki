@@ -1,2 +1,13 @@
 # Shadowsocks
 Shadowsocks is a secure socks5 proxy to protect internet traffic that's an open source protocol project that was and still is being used to bypass internet censorship in mainland China.
+
+# Basic Configurations
+We have two separate VMs to use for this project, one is an Ubuntu 20.04 Server AWS instance and the other is a Ubuntu 20.04 local VM with a GUI.  For the AWS security group, we allowed SSH on port 22, HTTP on port 80, and port 8388, which is the port used by Shadowsocks.
+
+## Setting up AWS Instance
+Once the AWS instance has been initialized and you have SSHed into it, run the following commands to get the basics all squared away:
+* _sudo apt-get update_
+* _sudo apt install shadowsocks-libev_
+
+# Configuring Shadowshocks
+In order to configure Shadowsocks, you'll need to edit a JSON file.  The file is _/etc/shadowsocks-libev/config.json_.  Once in the file, make the config file similar to the one [[here]].
