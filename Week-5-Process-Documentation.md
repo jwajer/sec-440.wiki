@@ -30,3 +30,9 @@ Shadowsocks's server component is configured to start automatically, so to run i
 
 ## Setting up Firefox to use the Shadowsocks Proxy
 After the Shadowsocks client service was all set and configured with verification from running the last status command listed above, the next step is to configure Firefox to use our new Shadowsocks proxy to route traffic through.  In Firefox, enter the Edit menu and click **Preferences**.  Once there, scroll down to the bottom and click the Settings... button under **Network Settings**.  Once inside, select **Manual proxy configuration** and under SOCKS_Host, put the local listening address of 127.0.0.1 with port 1080.  Enable SOCKS v5 and ensure that both **Proxy DNS when using SOCKS v5** and **Enable DNS over HTTPS** are both checkmarked.  Once done, save settings and navigate to **https://ifconfig.me** to make sure that our public address is the public IP for our AWS server, which in our case it was.
+
+# References
+https://www.linuxbabe.com/linux-server/setup-your-own-shadowsocks-server-on-debian-ubuntu-centos
+https://upcloud.com/community/tutorials/install-shadowsocks-libev-socks5-proxy/
+https://qz.com/1072701/meet-shadowsocks-the-underground-tool-that-chinas-coders-use-to-blast-through-the-great-firewall/ (Links to an external site.)
+https://github.com/shadowsocks
