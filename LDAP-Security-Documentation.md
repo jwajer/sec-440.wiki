@@ -15,6 +15,10 @@ Once the certificate authority is set up, you'll need to make an actual certific
 
 After the new template has been made, right-click on Certificate Templates and select New > Certificate Template to Issue.  Select the newly created Certificate Template and click OK.  Open up the Master Console, under File > Add/Remove snap-in, select Certificates and add it.  When asked, select Computer account and Local computer.  Once added, you should see Certificates (Local Computer) under Console Root.  Right click on Personal > Certificates and click Request for new Certificate.  Follow the wizard and select the certificate template that you just created.  Once the certificate has been made, right-click on the new cert and select export, and export it as a Base-64 encoded X.509 .CER file.  Once the certificate has been exported, move it over to your Linux client via SCP.
 
+Once the certificate has been moved to the Linux machine, execute the below commands to ensure it's in the certificate store.
+* sudo mv CERT-HERE.crt /usr/local/share/ca-certificates
+* sudo update-ca-certificates
+
 # Connecting to LDAP on Linux
 Before connecting to LDAP, you'll need to install JXplorer, the client that will facilitate the LDAP connection.  It can be installed by following the below commands:
 * sudo apt-get update
