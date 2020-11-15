@@ -10,5 +10,5 @@ The first step in this process is to install a certificate authority on your dom
 Once the certificate authority is set up, you'll need to make an actual certificate to be used by your Ubuntu Linux client.  The way I did this is to create a certificate based off an existing template.  
 
 # References
-https://www.miniorange.com/guide-to-setup-ldaps-on-windows-server
-https://docs.microsoft.com/en-us/troubleshoot/windows-server/identity/enable-ldap-over-ssl-3rd-certification-authority
+* https://www.miniorange.com/guide-to-setup-ldaps-on-windows-server
+* https://docs.microsoft.com/en-us/troubleshoot/windows-server/identity/enable-ldap-over-ssl-3rd-certification-authority
