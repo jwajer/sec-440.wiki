@@ -7,12 +7,20 @@ There are some prerequisites that need to be configured before beginning the bel
 # Getting Certificate Authority Set Up
 The first step in this process is to install a certificate authority on your domain controller as an Enterprise Admin user.  This can be done either through Powershell or the GUI, I chose to use the GUI myself.  In the Server Manager, select Manage and then Add Roles and Features.  Go through the dialog wizard until you get to the server roles section, where you'll select Active Directory Certificate Services.  Keep all options as default for the rest of the wizard, and make sure you install a Root Certificate authority.  I kept all options for the configuration wizard as default.
 
-Once the certificate authority is set up, you'll need to make an actual certificate to be used by your Ubuntu Linux client.  The way I did this is to create a certificate based off an existing template.  
+Once the certificate authority is set up, you'll need to make an actual certificate to be used by your Ubuntu Linux client.  The way I did this is to create a certificate based off an existing template.  Open up the Certificate Manager and open up the Certificate Template manager.  Right-click on the Kerberos Authentication template and select Duplicate Template.  Once in the Properties of New Template window, make the following changes:
+* Under General, check Publish certificate in AD
+* Under Request Handling, check Allow private key to be exported
+* Under Subject name, ensure DNS name is checked
+* When you're all set, click OK
+
+After the new template has been made, right-click on Certificate Templates and select New > Certificate Template to Issue.  Select the newly created Certificate Template and click OK.  Open up the Master Console, under File > Add/Remove snap-in, select Certificates and add it.  When asked, select Computer account and Local computer.  Once added, you should see Certificates (Local Computer) under Console Root.  Right click on Personal > Certificates and click Request for new Certificate.  Follow the wizard and select the certificate template that you just created.  Once the certificate has been made, right-click on the new cert and select export, and export it as a Base-64 encoded X.509 .CER file.  Once the certificate has been exported, move it over to your Linux client via SCP.
 
 # Connecting to LDAP on Linux
 Before connecting to LDAP, you'll need to install JXplorer, the client that will facilitate the LDAP connection.  It can be installed by following the below commands:
 * sudo apt-get update
 * sudo apt-get install jxplorer
+
+Once JXplorer has been installed, open up the application and select File > Connect.  This will bring up the connection window, where you will need to put in a variety of information, including Host (needs Fully Qualified Domain Name), Base DN, Level (SSL + User + Password), User DN, and Password.  Other options can be left as default.  Once the information has been put in, you should be all set to connect.
 
 # References
 * https://www.miniorange.com/guide-to-setup-ldaps-on-windows-server
