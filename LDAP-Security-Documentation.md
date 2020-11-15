@@ -24,9 +24,14 @@ Before connecting to LDAP, you'll need to install JXplorer, the client that will
 * sudo apt-get update
 * sudo apt-get install jxplorer
 
-Once JXplorer has been installed, open up the application and select File > Connect.  This will bring up the connection window, where you will need to put in a variety of information, including Host (needs Fully Qualified Domain Name), Base DN, Level (SSL + User + Password), User DN, and Password.  Other options can be left as default.  Once the information has been put in, you should be all set to connect.
+Navigate to the Networking settings, then to the IPv4 Settings tab.  I added the IP address for my AD server as a DNS server and I added the domain name as the Search domain.
+
+After installing JXplorer, open up the command prompt and run _sudo xhost +_, which will allow for you to run _sudo jxplorer_, which is the next step.  Once inside JXplorer, navigate over to Security and select Trusted Servers and CAs.  Once the window has popped up, select Add Certificate and navigate to the certificate that you moved over earlier.  Once the certificate is added, you should be able to connect to your AD server via LDAP more securely.
+
+Once JXplorer has been installed and the above configurations have been completed, open up the application and select File > Connect.  This will bring up the connection window, where you will need to put in a variety of information, including Host (needs Fully Qualified Domain Name), Base DN, Level (SSL + User + Password), User DN, and Password.  Other options can be left as default.  Once the information has been put in, you should be all set to connect.
 
 # References
 * https://www.miniorange.com/guide-to-setup-ldaps-on-windows-server
 * https://docs.microsoft.com/en-us/troubleshoot/windows-server/identity/enable-ldap-over-ssl-3rd-certification-authority
 * https://zoomadmin.com/HowToInstall/UbuntuPackage/jxplorer
+* https://docs.oracle.com/cd/E19957-01/817-3331/6miuccqo3/index.html
