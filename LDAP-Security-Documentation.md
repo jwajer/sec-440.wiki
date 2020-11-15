@@ -1,0 +1,8 @@
+# Prerequisites
+There are some prerequisites that need to be configured before beginning the below process to configure a secure LDAP connection between a domain controller and an Ubuntu Linux client.
+* A working ADDS environment
+* At least one user who's a member of the Enterprise Admins group
+* Working Linux client that can connect to the DC
+
+# Getting Certificate Authority Set Up
+The first step in this process is to install a certificate authority on your domain controller as an Enterprise Admin user.  This can be done either through Powershell or the GUI, I chose to use the GUI myself.  In the Server Manager, select Manage and then Add Roles and Features.  Go through the dialog wizard until you get to the server roles section, where you'll select Active Directory Certificate Services.  Keep all options as default for the rest of the wizard, and make sure you install a Root Certificate authority.
