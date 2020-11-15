@@ -1,0 +1,2 @@
+# Day 1
+This project was done during the span of a single day.  As many of the prerequisites were finished during the last project, I went straight to work on setting up the CA and trying to get the certificate to work with JXplorer on the xubuntu-lan box.  I was unable to get the certificate to work with LDAP.  I have no idea exactly why it isn't working properly, as I am able to telnet into my AD server (10.0.5.5) on port 389 and am able to connect to LDAP over port 389 without using SSL or a certificate, just using Username + Password.
